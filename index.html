@@ -8,6 +8,43 @@
     <link rel="apple-touch-icon" href="icons/icon-1024.png">
     
     <title>Les Âges</title>
+    <style>
+    body {
+        margin: 0;
+        overflow: hidden;
+    }
+
+    canvas {
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+    }
+
+    #toolbar {
+        position: fixed;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 10px;
+        z-index: 10;
+    }
+
+    #toolbar button {
+        padding: 12px 20px;
+        font-size: 16px;
+        border: none;
+        border-radius: 10px;
+        background: #ffffffcc;
+        touch-action: manipulation;
+    }
+
+    #toolbar button.actif {
+        background: #c98b5b;
+        color: white;
+    }
+    </style>
 </head>
 
 <body>
@@ -21,5 +58,11 @@
     }
     </script>
 
+    <div id="toolbar">
+        <button id="btn-construire" class="actif">Construire</button>
+        <button id="btn-demolir">Démolir</button>
+    </div>
+
+    <script type="module" src="./game.js"></script>
 </body>
 </html>
