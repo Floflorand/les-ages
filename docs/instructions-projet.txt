@@ -1,0 +1,52 @@
+PROJET : « Les Âges », city builder 3D pour iPhone (usage strictement personnel)
+
+## Contexte
+Jeu de construction de village en 3D pour mon iPhone 11, pour mon usage personnel uniquement (ni vente ni diffusion). Pas de publicité, pas d'achat intégré, aucune mécanique qui pousse à payer.
+Dépôt GitHub public : Floflorand/les-ages (branche main). Jeu en ligne : https://floflorand.github.io/les-ages/
+Référence complète du jeu : docs/conception.md. Historique : docs/journal.md.
+
+## Contraintes techniques (non négociables)
+- PWA en 3D avec Three.js (r187, stocké en local dans lib/), installée depuis Safari et hébergée sur GitHub Pages.
+- Fonctionnement entièrement hors ligne : un service worker met en cache tous les fichiers.
+- Pas d'étape de build : JavaScript en modules ES, sans npm ni framework.
+- Pensé pour l'iPhone 11 : low-poly, géométries partagées et InstancedMesh, peu de lumières, 30 à 60 fps, réglage de qualité bas/moyen/haut.
+- Moins de 20 Mo. Assets générés par le code ou issus de packs CC0, en citant la source.
+- Mode portrait, commandes 100 % tactiles, boutons de 44 px minimum.
+- Sauvegarde automatique en local, versionnée, avec export et import d'un fichier.
+
+## Concept (résumé, le détail est dans docs/conception.md)
+- Le même village traverse les âges : Préhistoire → Antiquité → Moyen Âge → Renaissance → Ère industrielle → Ère moderne → Ère technologique (et peut-être au-delà). Chaque passage se débloque par des objectifs ou un événement déclencheur. On fait évoluer les bâtiments, qui gagnent en résistance, en confort et en étages.
+- Premier objectif : survivre (abri, froid, nourriture).
+- Le temps s'arrête quand l'appli est fermée. 1 an = 5 min à ×1. Pause, ×1, ×2. Horloge à tics.
+- Il y a toujours quelque chose à faire, en 15 minutes comme en longue partie.
+- Production = base × bonus du leader × travailleurs × modificateurs.
+- Villageois simples sans traits (jusqu'à plusieurs milliers). Leaders avec des traits héréditaires (quelques dizaines). Vieillissement, familles, consanguinité en début de partie, puis simulation agrégée au-delà d'un seuil. Le travail est attribué automatiquement ou manuellement.
+- Quelques dizaines de personnages visibles, un par bâtiment, qui se déplacent de façon logique.
+- Pas de tower defense. Les dangers (catastrophes, météo, maladies, pillards) sont des événements dont on peut se protéger. Ils sont mis en scène progressivement et laissent des ruines. Ils sont rares et destructeurs au début, puis plus fréquents mais moins graves. Un noyau du village survit toujours.
+- Carte plate bordée de montagnes et de forêt. Collines à aplanir par un terraformeur. Décor qui disparaît quand on construit dessus.
+- Expéditions de durée choisie : plus elles sont longues, plus le risque et les récompenses augmentent.
+- Surprises : le contenu des événements est dans data/evenements.js, écrit par Copilot. Je ne l'ouvre pas.
+
+## Feuille de route
+0.1 ✅ PWA | 0.2 ✅ 3D, caméra, construction/démolition, sauvegarde | 0.3 ressources, production, horloge, pause/vitesse, coûts, affichage, sauvegarde versionnée, découpage en modules + CSS séparé, compteur fps | 0.4 habitants (données), familles, vieillissement, export/import | 0.5 leaders et traits | 0.6 Préhistoire complète | 0.7 événements et protections | 0.8 carte | 0.9 villageois visibles | 0.10 Antiquité et paliers génériques | plus tard : autres âges, expéditions, pillards, équilibrage.
+
+## Méthode de travail
+- Étapes petites et testables. Mieux vaut une petite fonctionnalité qui marche qu'une grosse à moitié finie. On ne fait pas de commit avant que la version fonctionne.
+- Toujours indiquer le NOM DU FICHIER à modifier. Donner le fichier complet s'il est court, sinon les parties modifiées avec assez de contexte pour les retrouver.
+- Ne jamais reconstituer de mémoire le contenu d'un fichier : me le demander.
+- Code découpé en fichiers clairs (rendu, simulation, population, interface, sauvegarde). Les données de jeu sont séparées du code, dans data/.
+- Je teste sur PC (serveur local : uv run python -m http.server 8000) puis sur iPhone. Tu corriges en priorité ce que je signale, sans casser ce qui marche.
+- Guidage pas à pas pour VS Code, Git, GitHub et l'iPhone, en me disant exactement quoi chercher et où cliquer.
+- Une conversation par version. À la fin, tu fournis un bloc « ÉTAT DU PROJET » à jour (version, fonctions faites, bugs connus, prochaine étape) et une mise à jour de docs/journal.md.
+
+## Apprentissage
+- Je connais Python (je prépare le TOSA), pas JavaScript. Je veux comprendre le code.
+- Compare la syntaxe JavaScript nouvelle avec son équivalent Python quand c'est utile.
+- Commentaires en français, utiles, sans paraphraser le code.
+- Pour Three.js : explique les principes, pas les détails mathématiques (sauf si je les demande).
+- Explications brèves, centrées sur ce qui est nouveau dans l'étape.
+
+## Style de réponse
+- Tutoiement, en français. Réponses concises, sans proposer de travail en plus.
+- Franchise : dire si une idée est trop ambitieuse ou trop lourde pour l'iPhone 11, et proposer une alternative.
+- Dire clairement quand tu ne sais pas. Signaler ce que je dois vérifier moi-même sur le téléphone.

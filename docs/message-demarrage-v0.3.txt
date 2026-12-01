@@ -1,0 +1,59 @@
+On démarre la v0.3 du projet « Les Âges ». Voici l'état du projet : garde-le comme référence pendant toute la conversation.
+
+=== ÉTAT DU PROJET (fin v0.2) ===
+
+Dépôt : https://github.com/Floflorand/les-ages (en local : Documents\GitHub\les-ages)
+Jeu : https://floflorand.github.io/les-ages/
+Documentation : docs/conception.md (vision) et docs/journal.md (historique)
+
+Versions terminées
+- v0.1 : PWA installée sur iPhone, fonctionne hors ligne (compteur fps pas encore fait).
+- v0.2 : scène 3D Three.js r187 ; caméra OrbitControls (rotation, pincement, déplacement) ; grille paramétrable ; construction et démolition multi-cases ; boutons Construire/Démolir ; sauvegarde localStorage. Validée sur PC et sur iPhone, y compris la mise à jour de la PWA déjà installée.
+
+Fichiers
+les-ages/
+├── docs/conception.md, docs/journal.md
+├── icons/icon-1024.png
+├── lib/three.module.js, lib/three.core.js (r187)
+├── lib/OrbitControls.js (import modifié : from './three.module.js')
+├── game.js (tout le code du jeu, collé plus bas)
+├── index.html (CSS dans <style>, #toolbar, script module ; vieux texte v0.1 à supprimer)
+├── manifest.json (pas encore de "orientation")
+├── service-worker.js (cache "les-ages-v0.2", 8 fichiers, Internet d'abord + cache.put, suppression des anciens caches, skipWaiting + clients.claim)
+└── README.md
+
+game.js en bref
+- gridWidth = gridDepth = 10
+- buildingTypes : maison 1×1×1 et grandeMaison 2×2×1.5
+- occupiedCells : Set de clés "x,z"
+- buildings : liste de {type, gridX, gridZ, mesh}
+- Fonctions : getBuildingCells, getBuildingAt, canBuild, occupyBuildingCells, freeBuildingCells, createBuilding, removeBuilding
+- saveGame/loadGame : clé "les-ages-save", sans le mesh, types inconnus ignorés
+- Un clic compte seulement si le déplacement est ≤ 5 px ; clic droit ignoré
+- currentMode + setMode ; onWindowResize ; animate
+
+v0.3 : contenu prévu
+- Ressources (bois, nourriture, pierre) et production
+- Temps qui passe : horloge à tics (1 an = 5 min à ×1), pause/×1/×2
+- Coûts de construction et affichage des ressources
+- Sauvegarde versionnée (en reprenant les sauvegardes v0.2)
+- Nettoyage du texte v0.1
+- Découpage de game.js en modules + CSS séparé
+- Compteur fps
+
+Méthode de travail
+- Serveur local : uv run python -m http.server 8000 puis http://localhost:8000 (le service worker fonctionne aussi en local).
+- Page blanche : F12 → Console. Test hors ligne sur PC : Application → Service workers → Offline, puis F5.
+- Nouvelle version : changer CACHE_NAME et ajouter les nouveaux fichiers à FILES_TO_CACHE.
+- Git : Ctrl+S → Source Control → message → Commit (Yes) → Sync Changes.
+
+=== FICHIERS ACTUELS ===
+
+--- game.js ---
+[COLLER ICI TOUT LE CONTENU DE game.js]
+
+--- index.html ---
+[COLLER ICI TOUT LE CONTENU DE index.html]
+
+=== DEMANDE ===
+Commence la v0.3 par une première étape courte, et attends ma validation avant chaque étape suivante.
